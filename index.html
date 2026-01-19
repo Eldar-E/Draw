@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>موقع رسم</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: #f2f2f2;
+    }
+    canvas {
+      border: 2px solid black;
+      background: white;
+      cursor: crosshair;
+    }
+    .tools {
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🎨 موقع الرسم</h2>
+
+<div class="tools">
+  لون:
+  <input type="color" id="color" value="#000000">
+  حجم الفرشاة:
+  <input type="range" id="size" min="1" max="20" value="5">
+  <button onclick="clearCanvas()">مسح الكل</button>
+</div>
+
+<canvas id="canvas" width="600" height="400"></canvas>
+
+<script>
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+
+  let drawing = false;
+
+  canvas.addEventListener("mousedown", () => drawing = true);
+  canvas.addEventListener("mouseup", () => drawing = false);
+  canvas.addEventListener("mousemove", draw);
+
+  function draw(e) {
+    if (!drawing) return;
+
+    ctx.lineWidth = document.getElementById("size").value;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = document.getElementById("color").value;
+
+    ctx.lineTo(e.offsetX, e.offsetY);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(e.offsetX, e.offsetY);
+  }
+
+  function clearCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+</script>
+
+</body>
+</html>
